@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张三 - 产品设计师</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #0d0d0d;
+    --text: #e8e4dd;
+    --text-muted: #8b8680;
+    --accent: #c9a96e;
+    --border: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --radius: 16px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Animated gradient background ---- */
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #0d0d0d;
+    overflow: hidden;
+  }
+
+  .bg-gradient::before,
+  .bg-gradient::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    animation: drift 20s ease-in-out infinite;
+  }
+
+  .bg-gradient::before {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(120, 80, 200, 0.5), transparent 70%);
+    top: -10%;
+    left: -15%;
+  }
+
+  .bg-gradient::after {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200, 140, 60, 0.45), transparent 70%);
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -10s;
+    animation-duration: 25s;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(8%, -5%) scale(1.1); }
+    50% { transform: translate(-3%, 6%) scale(0.95); }
+    75% { transform: translate(-6%, -3%) scale(1.05); }
+  }
+
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Georgia", "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ---- Layout ---- */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10vh 24px 12vh;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 4vh;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a96e 0%, #b8860b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    font-weight: 500;
+    flex-shrink: 0;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .hero-text {
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .hero-text .role {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  /* ---- Section ---- */
+  .section {
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .section h2 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .section p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 640px;
+  }
+
+  .section p + p {
+    margin-top: 16px;
+  }
+
+  /* ---- Quote / Tagline ---- */
+  .tagline {
+    padding: 28px 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+    animation: fadeInUp 0.6s 0.15s ease both;
+  }
+
+  .tagline::before {
+    content: "";
+    position: absolute;
+    left: 32px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: translateX(-16px);
+  }
+
+  /* ---- Social Links ---- */
+  .social {
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .social h2 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    background: var(--card-bg);
+    transition: all 0.2s ease;
+  }
+
+  .social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(201, 169, 110, 0.15);
+  }
+
+  .social-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ---- Footer ---- */
+  .footer {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #4a4540;
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+
+  /* ---- Divider ---- */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    border: none;
+    margin: 0;
+  }
+
+  /* ---- Animations ---- */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 640px) {
+    .page {
+      gap: 56px;
+      padding: 6vh 20px 10vh;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+    }
+
+    .social-links {
+      flex-direction: column;
+    }
+
+    .social-link {
+      justify-content: center;
+    }
+
+    .tagline {
+      padding: 24px 20px;
+    }
+
+    .tagline::before {
+      left: 20px;
+      transform: translateX(-10px);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <main class="page">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="avatar">张</div>
+      <div class="hero-text">
+        <h1>张三</h1>
+        <p class="role">产品设计师 · 专注于人机交互与体验设计</p>
+      </div>
+    </header>
+
+    <!-- Tagline -->
+    <div class="tagline">
+      我相信好的设计是隐形的——它让复杂的世界变得简单，让技术回归人性。
+    </div>
+
+    <!-- About -->
+    <section class="section">
+      <h2>关于我</h2>
+      <p>
+        我是一名base在上海的产品设计师，目前在一家科技公司负责核心产品的设计工作。
+        过去五年里，我从零到一参与过多款产品的设计迭代，覆盖 SaaS、工具类应用和消费端产品。
+      </p>
+      <p>
+        工作之外，我喜欢用文字记录设计思考，偶尔写点前端代码把想法变成原型。
+        最近在研究 AI 如何改变人机交互的范式——不是因为它是热点，而是因为它真的在重塑我们与技术的关系。
+      </p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Social -->
+    <section class="social">
+      <h2>找到我</h2>
+      <div class="social-links">
+        <!-- Twitter / X -->
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46L20 4"/></svg>
+          Twitter
+        </a>
+        <!-- GitHub -->
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+          GitHub
+        </a>
+        <!-- Dribbble -->
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"/></svg>
+          Dribbble
+        </a>
+        <!-- Email -->
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+          Email
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      &copy; 2026 张三. All rights reserved.
+    </footer>
+
+  </main>
+</body>
+</html>
